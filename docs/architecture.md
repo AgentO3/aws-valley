@@ -101,7 +101,7 @@ A new place is a new pack folder. It does not change the core loop.
 
 On 2026-10-15, `aws-valley` closed the gaps that this section listed before:
 
-- `Gemfile`, `Gemfile.lock` and `.ruby-version` pin Ruby 3.3.4 and Jekyll 4.4.1.
+- `.ruby-version` pins Ruby 3.3.4. `Gemfile.lock` pins Jekyll 4.4.1. The `Gemfile` does not pin Ruby.
 - `_config.yml` sets strict Liquid.
 - The project is a git repository. `.github/workflows/ci.yml` builds, tests, deploys to GitHub Pages, and tests the live site.
 - `tests/smoke.spec.js` holds the Playwright smoke tests.
