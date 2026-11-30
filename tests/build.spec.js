@@ -143,3 +143,15 @@ test('E14: pack URLs include the base path', () => {
   expect(shed.parent.url).toBe('/aws-valley/');
   rmSync(dir, { recursive: true, force: true });
 });
+
+test('docs: the version pins in docs/architecture.md match the repository files', () => {
+  const doc = readFileSync(join(ROOT, 'docs', 'architecture.md'), 'utf8');
+  const ruby = readFileSync(join(ROOT, '.ruby-version'), 'utf8').trim();
+  const lock = readFileSync(join(ROOT, 'Gemfile.lock'), 'utf8');
+  const jekyll = lock.match(/^ {4}jekyll \((\d[\d.]*)\)$/m)[1];
+  const claim = doc.match(/^- (.*pins Ruby .*)$/m)[1];
+  expect(claim).toContain(`Ruby ${ruby}`);
+  expect(claim).toContain(`Jekyll ${jekyll}`);
+  // The claim names only the files that carry the pins.
+  expect(claim).not.toMatch(/`Gemfile`,/);
+});
