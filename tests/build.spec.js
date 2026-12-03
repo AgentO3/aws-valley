@@ -143,3 +143,20 @@ test('E14: pack URLs include the base path', () => {
   expect(shed.parent.url).toBe('/aws-valley/');
   rmSync(dir, { recursive: true, force: true });
 });
+
+test('red team: Jekyll-hidden pack files (_draft/, notes~, #x#) are not published', () => {
+  const dir = site({
+    'index.md': page('Root'),
+    '_draft/secret.txt': 'x',
+    '_notes.md': 'x',
+    'index.md~': 'x',
+    '#lock#': 'x',
+    'models/ok.txt': 'x'
+  });
+  expect(build(dir).status).toBe(0);
+  for (const gone of ['_draft/secret.txt', '_notes.md', 'index.md~', '#lock#']) {
+    expect(existsSync(join(dir, 'out', gone)), gone).toBe(false);
+  }
+  expect(existsSync(join(dir, 'out', 'models', 'ok.txt'))).toBe(true);
+  rmSync(dir, { recursive: true, force: true });
+});

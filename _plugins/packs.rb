@@ -96,7 +96,7 @@ module Packs
     def collect(pack, packs, sub)
       dir_abs = sub.empty? ? pack[:abs] : File.join(pack[:abs], sub)
       Dir.children(dir_abs).sort.each do |name|
-        next if name.start_with?('.')
+        next if skip_name?(name)
 
         path = File.join(dir_abs, name)
         in_pack = sub.empty? ? name : File.join(sub, name)
@@ -114,6 +114,12 @@ module Packs
           add_file(pack, in_pack)
         end
       end
+    end
+
+    # Jekyll leaves out these names in a normal site: dotfiles, names that start with "_" or "#", and
+    # editor backups that end with "~". A pack folder gets the same rule, so a draft or backup is not published.
+    def skip_name?(name)
+      name.start_with?('.', '_', '#') || name.end_with?('~')
     end
 
     def check_name(name, rel)
